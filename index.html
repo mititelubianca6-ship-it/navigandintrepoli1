@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tulburarea Bipolară</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink: #f2a6c6;
+      --blue: #9fd3f2;
+      --purple: #b9a7e8;
+      --ice: #eaf6fb;
+      --dark: #3b3b5c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(180deg, var(--purple), var(--blue));
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    header {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+
+    header img {
+      width: 280px;
+      animation: float 6s ease-in-out infinite;
+      filter: drop-shadow(0 20px 40px rgba(0,0,0,0.2));
+    }
+
+   
+   header h1 {
+    font-size: 3rem;
+    margin-top: 1rem;
+    background: linear-gradient(90deg, var(--pink), var(--blue));
+    -webkit-background-clip: text;
+    background-clip: text; /* <--- Adaugă această linie */
+    -webkit-text-fill-color: transparent;
+    animation: glow 3s infinite alternate;
+}
+
+    header p {
+      max-width: 600px;
+      margin-top: 1rem;
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    section {
+      padding: 80px 10%;
+      background: var(--ice);
+    }
+
+    section:nth-child(even) {
+      background: linear-gradient(180deg, var(--ice), white);
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    h2::after {
+      content: '';
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--pink), var(--blue));
+      display: block;
+      margin-top: 10px;
+      border-radius: 2px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-15px) scale(1.02);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      color: var(--purple);
+    }
+
+    footer {
+      padding: 40px;
+      text-align: center;
+      background: linear-gradient(90deg, var(--purple), var(--blue));
+      color: white;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-25px); }
+      100% { transform: translateY(0px); }
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px rgba(255,255,255,0.3); }
+      to { text-shadow: 0 0 25px rgba(255,255,255,0.8); }
+    }
+
+    .aurora {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 20% 20%, rgba(242,166,198,0.4), transparent 40%),
+                  radial-gradient(circle at 80% 30%, rgba(159,211,242,0.4), transparent 40%),
+                  radial-gradient(circle at 50% 80%, rgba(185,167,232,0.4), transparent 40%);
+      animation: auroraMove 20s infinite alternate;
+      z-index: -1;
+    }
+
+    @keyframes auroraMove {
+      from { filter: blur(20px); }
+      to { filter: blur(40px); }
+    }
+    
+    /* DARK MODE */
+    body.dark {
+      background: linear-gradient(180deg, #1a1a2e, #16213e);
+      color: #eaeaff;
+    }
+
+    body.dark section {
+      background: linear-gradient(180deg, #1f1f3a, #16213e);
+    }
+
+    body.dark .card {
+      background: #24244a;
+      color: #f0f0ff;
+    }
+
+    /* EXTRA ANIMATIONS FOR IMAGE */
+    header img {
+      animation: float 6s ease-in-out infinite, pulse 4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    /* AURORA BACKGROUND ANIMATION */
+    .aurora {
+      background-size: 200% 200%;
+      animation: auroraMove 20s infinite alternate, auroraShift 15s infinite linear;
+    }
+
+    @keyframes auroraShift {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+    /* TOGGLE BUTTON */
+    .toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 12px 20px;
+      border-radius: 30px;
+      background: linear-gradient(90deg, var(--pink), var(--blue));
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      z-index: 10;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+<body>
+<button class="toggle" onclick="toggleDarkMode(); toggleSound()">Dark / Sound</button>
+
+<audio id="bgSound" loop>
+  <source src="ambient.mp3" type="audio/mpeg">
+</audio>
+
+
+  <header>
+    <div class="aurora"></div>
+    <img src="penguuuuuu.png" alt="pinguin simbolic"/>
+    <h1>Tulburarea Bipolară</h1>
+    <p>Un echilibru delicat între lumină și întuneric, între energie și liniște.</p>
+  </header>
+
+  <section>
+    <h2>Ce este tulburarea bipolară?</h2>
+    <p>
+      Tulburarea bipolară este o afecțiune psihică caracterizată prin fluctuații extreme ale dispoziției, energiei și nivelului de activitate.
+      Aceste variații depășesc schimbările normale de stare emoțională și pot afecta profund viața unei persoane.
+    </p>
+  </section>
+
+  <section>
+    <h2>Episoade principale</h2>
+    <div class="card-grid">
+      <div class="card">
+        <h3>Episod maniacal</h3>
+        <p>
+          Stare de energie excesivă, euforie sau iritabilitate, gândire accelerată și comportamente impulsive.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Episod hipomaniacal</h3>
+        <p>
+          Similar maniei, dar mai puțin intens. Persoana poate funcționa aparent normal, dar cu risc crescut.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Episod depresiv</h3>
+        <p>
+          Tristețe profundă, lipsă de energie, pierderea interesului și sentimente de inutilitate.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Tratament</h2>
+    <div class="card-grid">
+      <div class="card">
+        <h3>Medicație</h3>
+        <p>Stabilizatori de dispoziție, antipsihotice și, uneori, antidepresive.</p>
+      </div>
+      <div class="card">
+        <h3>Psihoterapie</h3>
+        <p>Terapia cognitiv-comportamentală și psihoeducația ajută la gestionarea simptomelor.</p>
+      </div>
+      <div class="card">
+        <h3>Stil de viață</h3>
+        <p>Somn regulat, reducerea stresului și rutine stabile.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Creat ca spațiu de informare și empatie. 💙</p>
+  </footer>
+
+<script>
+  const audio = document.getElementById('bgSound');
+  let playing = false;
+
+  function toggleDarkMode() {
+    document.body.classList.toggle('dark');
+  }
+
+  function toggleSound() {
+    if (!playing) {
+      audio.volume = 0.4;
+      audio.play();
+      playing = true;
+    } else {
+      audio.pause();
+      playing = false;
+    }
+  }
+</script>
+</body>
+</html>
